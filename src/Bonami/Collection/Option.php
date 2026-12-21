@@ -123,7 +123,7 @@ abstract class Option implements IHashable, IteratorAggregate
 
             public function hashCode(): string
             {
-                return spl_object_hash($this); // There should be only one instance of none
+                return objectHash($this); // There should be only one instance of none
             }
 
             /** @return Iterator <int, T> */
