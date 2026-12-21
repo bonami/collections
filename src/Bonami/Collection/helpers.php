@@ -78,7 +78,7 @@ function hashKey(mixed $key): int|string
     if ($key === (object)$key) {
         return $key instanceof IHashable
             ? $key->hashCode()
-            : spl_object_hash($key);
+            : objectHash($key);
     }
     if (is_array($key)) {
          return serialize(array_map(static fn ($value) => hashKey($value), $key));
@@ -91,4 +91,14 @@ function hashKey(mixed $key): int|string
     }
 
     return $key;
+}
+
+/**
+ * Same value as spl_object_hash(), which is deprecated since PHP 8.6.
+ *
+ * @internal
+ */
+function objectHash(object $object): string
+{
+    return sprintf('%016x0000000000000000', spl_object_id($object));
 }

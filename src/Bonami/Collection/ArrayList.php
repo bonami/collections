@@ -32,7 +32,6 @@ use function is_array;
 use function is_object;
 use function iterator_to_array;
 use function method_exists;
-use function spl_object_hash;
 use function sprintf;
 use function usort;
 
@@ -1182,7 +1181,7 @@ class ArrayList implements Countable, IteratorAggregate, JsonSerializable
             case method_exists($item, '__toString'):
                 return (string) $item;
             default:
-                return sprintf('(%s) %s', $item::class, spl_object_hash($item));
+                return sprintf('(%s) %s', $item::class, objectHash($item));
         }
     }
 

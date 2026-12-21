@@ -13,12 +13,13 @@ jobs:
     runs-on: "ubuntu-latest"
 
     strategy:
+      fail-fast: false
       matrix:
-        php: ['8.1', '8.2', '8.3', '8.4']
+        php: ['8.2', '8.3', '8.4', '8.5', '8.6']
 
     steps:
       - name: "Checkout"
-        uses: "actions/checkout@v2.0.0"
+        uses: "actions/checkout@v7"
 
       - name: "Install PHP"
         uses: "shivammathur/setup-php@v2"
@@ -27,14 +28,14 @@ jobs:
           extensions: "json, dom, mbstring"
 
       - name: "Cache dependencies"
-        uses: "actions/cache@v1.1.2"
+        uses: "actions/cache@v6"
         with:
           path: "~/.composer/cache"
           key: "php-${{ matrix.php }}-composer-cache-${{ hashFiles('**/composer.json') }}"
           restore-keys: "php-${{ matrix.php }}-composer-cache"
 
       - name: "Install dependencies"
-        run: "composer update --no-suggest --no-interaction --prefer-dist --no-progress"
+        run: "composer update --no-interaction --prefer-dist --no-progress"
 
       - name: "Run tests"
         run: "php -d error_reporting=-1 bin/phpunit --colors=always -c phpunit.xml"
@@ -44,12 +45,13 @@ jobs:
     runs-on: "ubuntu-latest"
 
     strategy:
+      fail-fast: false
       matrix:
-        php: ['8.1', '8.2', '8.3', '8.4']
+        php: ['8.2', '8.3', '8.4', '8.5', '8.6']
 
     steps:
       - name: "Checkout"
-        uses: "actions/checkout@v2.0.0"
+        uses: "actions/checkout@v7"
 
       - name: "Install PHP"
         uses: "shivammathur/setup-php@v2"
@@ -58,14 +60,14 @@ jobs:
           extensions: "json, dom, mbstring"
 
       - name: "Cache dependencies"
-        uses: "actions/cache@v1.1.2"
+        uses: "actions/cache@v6"
         with:
           path: "~/.composer/cache"
           key: "php-${{ matrix.php }}-composer-cache-${{ hashFiles('**/composer.json') }}"
           restore-keys: "php-${{ matrix.php }}-composer-cache"
 
       - name: "Install dependencies"
-        run: "composer update --no-suggest --no-interaction --prefer-dist --no-progress"
+        run: "composer update --no-interaction --prefer-dist --no-progress"
 
       - name: "PHPStan"
         run: "php -d error_reporting=-1 -d memory_limit=-1 bin/phpstan --ansi analyse"
@@ -75,12 +77,13 @@ jobs:
     runs-on: "ubuntu-latest"
 
     strategy:
+      fail-fast: false
       matrix:
-        php: ['8.4']
+        php: ['8.5']
 
     steps:
       - name: "Checkout"
-        uses: "actions/checkout@v2.0.0"
+        uses: "actions/checkout@v7"
 
       - name: "Install PHP"
         uses: "shivammathur/setup-php@v2"
@@ -92,14 +95,14 @@ jobs:
         run: "composer validate"
 
       - name: "Cache dependencies"
-        uses: "actions/cache@v1.1.2"
+        uses: "actions/cache@v6"
         with:
           path: "~/.composer/cache"
           key: "php-${{ matrix.php }}-composer-cache-${{ hashFiles('**/composer.json') }}"
           restore-keys: "php-${{ matrix.php }}-composer-cache"
 
       - name: "Install dependencies"
-        run: "composer update --no-suggest --no-interaction --prefer-dist --no-progress"
+        run: "composer update --no-interaction --prefer-dist --no-progress"
 
       - name: "Normalize composer"
         run: "composer normalize"
